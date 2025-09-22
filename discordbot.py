@@ -6,17 +6,23 @@ from psycopg2.extras import RealDictCursor
 import random
 from datetime import datetime, timedelta
 import requests
+import os
 
-TOKEN = "YOUR_BOT_TOKEN"
+# 환경변수에서 토큰 불러오기
+DISCORD_TOKEN = os.getenv("TOKEN_DISCORD")
+DB_HOST = os.getenv("DB_HOST")
+DB_USER = os.getenv("DB_USER")
+DB_PW = os.getenv("DB_PW")
+DB_DBNAME = os.getenv("DB_DBNAME")
 
 # ------------------------------
 # PostgreSQL 연결
 # ------------------------------
 conn = psycopg2.connect(
-    host="svc.sel3.cloudtype.app:30127",       # PostgreSQL 서버 주소
-    user="root",       # DB 사용자
-    password="3321",
-    dbname="kangwonland"
+    host=DB_HOST,       # PostgreSQL 서버 주소
+    user=DB_USER,       # DB 사용자
+    password=DB_PW,
+    dbname=DB_DBNAME
 )
 c = conn.cursor(cursor_factory=RealDictCursor)
 
@@ -256,4 +262,4 @@ async def on_ready():
     await bot.tree.sync()
     print(f"Logged in as {bot.user}")
 
-bot.run('MTQxOTY0MjM3MzAzMzU2MjI0NA.GuZP39.CmdGK6XEBUCl_0FcNXKrTeouBvCk0cfbigA6eI')
+bot.run(DISCORD_TOKEN)
